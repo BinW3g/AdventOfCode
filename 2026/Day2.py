@@ -30,7 +30,7 @@ def part2(p):
     # first solve
     # p = list(p)
     # p.sort(key=lambda x: pattern_order[x])
-    # print(part1(p))
+    # return part1(p)
 
     # improved solve
     # counts = {
