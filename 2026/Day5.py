@@ -35,9 +35,26 @@ def part1(actions):
 
 
 
+numbers_part2 = set()
+def part2(actions):
+    for action in actions:
+        part2_rec(actions, 0, action)
+    return sum(numbers_part2)
 
-def part2(p):
-    return
+def part2_rec(actions, current_num, next_action, max_depth = 750):
+    if max_depth == 0:
+        print("Depth Death")
+        return
+
+    new_num = perform_action(current_num, next_action)
+    if new_num in numbers_part2 or new_num >= 10000:
+        return
+
+    numbers_part2.add(new_num)
+    for action in actions:
+        part2_rec(actions, new_num, action, max_depth - 1)
+
+
 
 if __name__ == '__main__':
     with open("day5_input.txt") as f:
