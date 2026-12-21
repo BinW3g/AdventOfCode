@@ -36,7 +36,7 @@ def part1(actions):
 
 
 numbers_part2 = set()
-def part2(actions):
+def part2_rec_start(actions):
     for action in actions:
         part2_rec(actions, 0, action)
     return sum(numbers_part2)
@@ -53,6 +53,27 @@ def part2_rec(actions, current_num, next_action, max_depth = 750):
     numbers_part2.add(new_num)
     for action in actions:
         part2_rec(actions, new_num, action, max_depth - 1)
+
+
+def part2(actions):
+    numbers_seen = set()
+    new_numbers = set()
+    new_numbers.add(0)
+
+    while len(new_numbers) > 0:
+        created_numbers = set()
+        for new_num in new_numbers:
+            for action in actions:
+                created = perform_action(new_num, action)
+                if (created < 10000
+                        and created not in numbers_seen
+                        and created not in new_numbers):
+                    created_numbers.add(created)
+
+        numbers_seen = numbers_seen.union(new_numbers)
+        new_numbers = created_numbers
+
+    return sum(numbers_seen)
 
 
 
